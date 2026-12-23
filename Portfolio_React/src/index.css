@@ -105,3 +105,51 @@ body {
 .custom-cursor-active * {
   cursor: none !important;
 }
+
+/* Clean print stylesheet for MNC Resume PDF export */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+
+  header,
+  section:not(#resume),
+  .no-print,
+  canvas {
+    display: none !important;
+  }
+
+  #resume {
+    display: block !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+  }
+
+  #resume-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    backdrop-filter: none !important;
+  }
+
+  #resume-card * {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    background: transparent !important;
+  }
+}

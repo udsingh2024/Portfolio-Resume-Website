@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import 'remixicon/fonts/remixicon.css';
 import logoWhite from '../assets/LOGO WHITE_edited.png';
 
+import { PERSONAL } from '../data/portfolioData';
+
 const Header = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -64,11 +66,11 @@ const Header = () => {
         >
           <img
             src={logoWhite}
-            alt="Uday Logo"
-            className="h-10 w-auto transition-transform duration-500 group-hover:rotate-12"
+            alt="Uday Singh Logo"
+            className="h-9 w-auto transition-transform duration-500 group-hover:rotate-12"
           />
-          <span className="font-display font-black tracking-widest text-lg text-white group-hover:text-primary transition-colors">
-            UDAY.
+          <span className="font-display font-black tracking-widest text-base md:text-lg text-white group-hover:text-primary transition-colors">
+            {PERSONAL.brandMark}
           </span>
         </div>
 
@@ -123,8 +125,8 @@ const Header = () => {
       >
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between border-b border-white/5 pb-4">
-            <span className="font-display font-black tracking-widest text-lg text-white">
-              UDAY.
+            <span className="font-display font-black tracking-widest text-base text-white">
+              {PERSONAL.brandMark}
             </span>
             <button
               onClick={() => setMobileMenuOpen(false)}

@@ -7,6 +7,8 @@ import TiltText from '../Container/TiltText';
 import heroVideo from '../assets/file.mp4';
 import profilePic from '../assets/profile.jpg';
 
+import { PERSONAL } from '../data/portfolioData';
+
 const Page1 = () => {
   const tiltRef = useRef(null);
   const [xVal, setXVal] = useState(0);
@@ -75,12 +77,12 @@ const Page1 = () => {
               <TiltText tiltRef={tiltRef} />
               
               {/* Call to Actions */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3 md:gap-4">
                 <button
                   onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                   className="px-6 md:px-8 py-3 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs md:text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all cursor-pointer"
                 >
-                  Explore Work
+                  Explore Projects
                 </button>
                 <button
                   onClick={() => document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' })}
@@ -88,6 +90,14 @@ const Page1 = () => {
                 >
                   View Resume
                 </button>
+                <a
+                  href={PERSONAL.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-full bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 text-xs md:text-sm font-semibold border border-white/10 hover:border-primary/40 active:scale-95 transition-all flex items-center gap-2"
+                >
+                  <i className="ri-linkedin-box-fill text-base text-secondary"></i> LinkedIn
+                </a>
               </div>
             </div>
 
@@ -101,16 +111,20 @@ const Page1 = () => {
                 <div className="relative h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80 rounded-full overflow-hidden border-4 border-zinc-900 bg-zinc-950 flex items-center justify-center shadow-2xl">
                   <img
                     src={profilePic}
-                    alt="Uday"
+                    alt="Uday Singh"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-1"
                   />
                 </div>
 
-                {/* Floating Micro-Badge */}
-                <div className="absolute -bottom-2 -left-2 md:-bottom-4 md:-left-4 glass-panel px-3 py-1.5 md:px-4 md:py-2 rounded-2xl border border-white/10 shadow-xl flex items-center gap-2 animate-bounce duration-1000">
-                  <span className="h-2 w-2 md:h-2.5 md:w-2.5 rounded-full bg-green-500 animate-ping"></span>
-                  <span className="h-2 w-2 md:h-2.5 md:w-2.5 rounded-full bg-green-500 absolute"></span>
-                  <span className="text-[10px] md:text-xs font-bold text-white tracking-wide">Open To Work</span>
+                {/* Floating Availability Badge */}
+                <div className="absolute -bottom-2 -left-2 md:-bottom-4 md:-left-4 glass-panel px-3 py-1.5 md:px-4 md:py-2 rounded-2xl border border-white/10 shadow-xl flex items-center gap-2">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                  </span>
+                  <span className="text-[10px] md:text-xs font-bold text-white tracking-wide">
+                    {PERSONAL.availabilityShort}
+                  </span>
                 </div>
               </div>
             </div>
